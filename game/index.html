@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera — The Firefly Mazes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+  <header id="hud">
+    <div id="brand">
+      <span id="brand-lantern" aria-hidden="true"></span>
+      <span id="brand-name">LENTERA</span>
+      <span id="brand-sub">the firefly mazes</span>
+    </div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">Level</span><span class="stat-value" id="hud-level">1 / 5</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="hud-time">0:00.0</span></div>
+      <div class="stat"><span class="stat-label">Steps</span><span class="stat-value" id="hud-steps">0</span></div>
+      <div class="stat"><span class="stat-label">Fireflies</span><span class="stat-value" id="hud-fireflies">0 / 0</span></div>
+      <div class="stat"><span class="stat-label">Key</span><span class="stat-value" id="hud-key">—</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="hud-score">0</span></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="btn-map" type="button" title="Map (M)">Map</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">Restart</button>
+      <button id="btn-sound" type="button" title="Sound (N)">Sound on</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="736" height="552"></canvas>
+      <div id="objective">Find the brass key, then slip out through the garden gate.</div>
+
+      <section id="overlay-title" class="overlay">
+        <div class="panel">
+          <h1>Lentera</h1>
+          <p class="tagline">Five hedge mazes at dusk. One small lantern.<br>
+          Find the brass key in each maze, gather the fireflies<br>
+          if you dare the detour, and slip out the garden gate.</p>
+          <ul class="howto">
+            <li><b>WASD / arrows</b> walk &nbsp;·&nbsp; <b>click</b> a path you have seen to stroll there</li>
+            <li><b>M</b> map &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>N</b> sound</li>
+            <li>Your map fills in as you explore. Wrong turns cost time — and score.</li>
+          </ul>
+          <button id="btn-start" class="big" type="button">Light the lantern</button>
+        </div>
+      </section>
+
+      <section id="overlay-pause" class="overlay hidden">
+        <div class="panel small">
+          <h2>Paused</h2>
+          <p>The fireflies wait for you.</p>
+          <button id="btn-resume" class="big" type="button">Keep walking</button>
+        </div>
+      </section>
+
+      <section id="overlay-level" class="overlay hidden">
+        <div class="panel small">
+          <h2 id="level-title">Gate open!</h2>
+          <table id="level-table"></table>
+          <button id="btn-next" class="big" type="button">Next maze</button>
+        </div>
+      </section>
+
+      <section id="overlay-victory" class="overlay hidden">
+        <div class="panel">
+          <h2>Out under the stars</h2>
+          <p class="tagline">All five gates behind you, lantern still lit.</p>
+          <table id="victory-table"></table>
+          <button id="btn-again" class="big" type="button">Walk them again</button>
+        </div>
+      </section>
+
+      <section id="overlay-map" class="overlay hidden">
+        <div class="panel map-panel">
+          <h2 id="map-title">Your map</h2>
+          <canvas id="bigmap" width="560" height="400"></canvas>
+          <p class="map-note">Only where your lantern has been. Press <b>M</b> or click to close.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside id="side">
+      <h3>Map</h3>
+      <canvas id="minimap" width="240" height="240"></canvas>
+      <ul id="legend">
+        <li><span class="swatch sw-you"></span> you</li>
+        <li><span class="swatch sw-key"></span> brass key</li>
+        <li><span class="swatch sw-gate"></span> garden gate</li>
+        <li><span class="swatch sw-fly"></span> firefly</li>
+      </ul>
+      <div id="side-note">
+        <h3>Tonight's walk</h3>
+        <p id="side-level-name">The First Hedge</p>
+        <p id="side-par">Par 0:00</p>
+        <p id="side-best">Best score —</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="help">
+    WASD / arrow keys to walk · click a seen path to stroll there · M map · P pause · R restart · N sound
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
